@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Joji Jose — Content Writer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #1a1814;
+    --ink-soft: #4a4740;
+    --ink-muted: #8a877f;
+    --cream: #faf8f3;
+    --cream-2: #f2efe6;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a0;
+    --gold-pale: #f7f0dc;
+    --border: rgba(30,25,15,0.12);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--ink); font-family: var(--sans); font-weight: 300; font-size: 15px; line-height: 1.7; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(250,248,243,0.92); backdrop-filter: blur(8px); border-bottom: 0.5px solid var(--border); padding: 0 5vw; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .nav-name { font-family: var(--serif); font-size: 18px; font-weight: 600; letter-spacing: 0.01em; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 56px; }
+  .hero-left { padding: 8vw 6vw 6vw 8vw; display: flex; flex-direction: column; justify-content: center; }
+  .hero-tag { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px; }
+  .hero-tag::before { content: ''; display: inline-block; width: 32px; height: 1px; background: var(--gold); }
+  .hero-name { font-family: var(--serif); font-size: clamp(48px, 6vw, 80px); font-weight: 300; line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 1.5rem; }
+  .hero-name em { font-style: italic; color: var(--gold); }
+  .hero-desc { font-size: 16px; color: var(--ink-soft); max-width: 460px; line-height: 1.8; margin-bottom: 2.5rem; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: var(--cream); padding: 14px 28px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: background 0.2s, transform 0.15s; width: fit-content; }
+  .hero-cta:hover { background: var(--gold); transform: translateY(-1px); }
+  .hero-cta-ghost { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--border); color: var(--ink-soft); padding: 14px 28px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; margin-left: 12px; transition: border-color 0.2s, color 0.2s; }
+  .hero-cta-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-right { background: var(--cream-2); display: flex; align-items: center; justify-content: center; padding: 6vw; position: relative; overflow: hidden; }
+  .hero-right::before { content: '"'; font-family: var(--serif); font-size: 420px; color: rgba(201,168,76,0.07); position: absolute; top: -60px; left: 20px; line-height: 1; pointer-events: none; user-select: none; }
+  .hero-quote-card { background: var(--cream); border: 0.5px solid var(--border); padding: 3rem; max-width: 380px; position: relative; z-index: 1; }
+  .hero-quote { font-family: var(--serif); font-size: 22px; font-style: italic; font-weight: 300; line-height: 1.55; color: var(--ink); margin-bottom: 1.5rem; }
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 0.5px solid var(--border); margin-top: 2rem; }
+  .stat-box { background: var(--cream); padding: 1.25rem 1.5rem; text-align: center; }
+  .stat-number { font-family: var(--serif); font-size: 36px; font-weight: 600; color: var(--gold); line-height: 1; display: block; }
+  .stat-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); display: block; margin-top: 4px; }
+
+  /* SECTIONS */
+  section { padding: 100px 8vw; }
+  .section-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+  .section-label::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--gold); }
+  .section-title { font-family: var(--serif); font-size: clamp(32px, 4vw, 52px); font-weight: 300; line-height: 1.15; margin-bottom: 2.5rem; }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ABOUT */
+  #about { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 6vw; align-items: start; }
+  .about-text p { color: var(--ink-soft); margin-bottom: 1.25rem; font-size: 15.5px; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .skills-panel { background: var(--cream-2); border: 0.5px solid var(--border); padding: 2.5rem; }
+  .skills-panel h3 { font-family: var(--serif); font-size: 20px; font-weight: 400; margin-bottom: 1.5rem; color: var(--ink); }
+  .skill-group { margin-bottom: 1.5rem; }
+  .skill-group:last-child { margin-bottom: 0; }
+  .skill-group-title { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-tag { font-size: 12px; padding: 4px 12px; border: 0.5px solid var(--border); color: var(--ink-soft); background: var(--cream); }
+
+  /* EXPERIENCE */
+  #experience { background: var(--cream-2); }
+  .timeline-item { display: grid; grid-template-columns: 200px 1fr; gap: 3rem; padding: 2.5rem 0; border-bottom: 0.5px solid var(--border); }
+  .timeline-item:last-child { border-bottom: none; }
+  .timeline-period { font-size: 12px; letter-spacing: 0.08em; color: var(--ink-muted); display: block; margin-bottom: 6px; }
+  .timeline-org { font-family: var(--serif); font-size: 16px; font-weight: 600; color: var(--ink); display: block; margin-bottom: 3px; }
+  .timeline-loc { font-size: 12px; color: var(--ink-muted); }
+  .timeline-role { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--ink); margin-bottom: 0.75rem; line-height: 1.3; }
+  .timeline-desc { color: var(--ink-soft); margin-bottom: 1rem; }
+  .timeline-bullets { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .timeline-bullets li { font-size: 14px; color: var(--ink-soft); padding-left: 18px; position: relative; }
+  .timeline-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--gold); font-size: 12px; top: 2px; }
+
+  /* WORK SAMPLES */
+  #work { background: var(--cream); }
+  .work-intro { font-size: 16px; color: var(--ink-soft); max-width: 640px; line-height: 1.8; margin-bottom: 3rem; }
+  .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2px; background: var(--border); border: 0.5px solid var(--border); margin-bottom: 1.5rem; }
+  .work-card { background: var(--cream); padding: 2.5rem; transition: background 0.2s; }
+  .work-card:hover { background: var(--gold-pale); }
+  .work-card-num { font-family: var(--serif); font-size: 48px; font-weight: 300; color: var(--gold-light); line-height: 1; margin-bottom: 1rem; display: block; }
+  .work-card-category { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .work-card-title { font-family: var(--serif); font-size: 20px; font-weight: 400; color: var(--ink); margin-bottom: 0.75rem; line-height: 1.3; }
+  .work-card-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 1rem; }
+  .work-card-excerpt { font-family: var(--serif); font-size: 15px; font-style: italic; color: var(--ink-muted); border-left: 2px solid var(--gold-light); padding-left: 1rem; margin-bottom: 1.25rem; line-height: 1.6; }
+  .work-card-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .work-card-tag { font-size: 11px; letter-spacing: 0.08em; padding: 3px 10px; background: var(--cream-2); border: 0.5px solid var(--border); color: var(--ink-muted); }
+
+  /* WRITING SAMPLES BANNER */
+  .writing-banner { background: var(--ink); color: var(--cream); padding: 2.5rem 3rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  .writing-banner-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+  .writing-banner-title { font-family: var(--serif); font-size: 26px; font-weight: 300; line-height: 1.3; }
+  .writing-banner-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: var(--ink); padding: 14px 28px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; white-space: nowrap; font-weight: 500; transition: opacity 0.2s; flex-shrink: 0; }
+  .writing-banner-cta:hover { opacity: 0.85; }
+
+  /* CREDENTIALS */
+  #credentials { background: var(--cream-2); }
+  .creds-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; }
+  .cred-group h3 { font-family: var(--serif); font-size: 22px; font-weight: 400; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 0.5px solid var(--border); }
+  .cred-item { padding: 1.25rem 0; border-bottom: 0.5px solid var(--border); display: flex; align-items: flex-start; gap: 1rem; }
+  .cred-item:last-child { border-bottom: none; }
+  .cred-icon { width: 36px; height: 36px; background: var(--gold-pale); border: 0.5px solid var(--gold-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: var(--serif); font-size: 13px; font-weight: 600; color: var(--gold); margin-top: 2px; }
+  .cred-title { font-size: 14.5px; font-weight: 500; color: var(--ink); display: block; margin-bottom: 2px; }
+  .cred-sub { font-size: 13px; color: var(--ink-muted); }
+  .cert-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 4px 12px; background: var(--gold-pale); border: 0.5px solid var(--gold-light); color: var(--gold); margin-top: 8px; letter-spacing: 0.05em; }
+
+  /* CONTACT */
+  #contact { background: var(--ink); color: var(--cream); }
+  #contact .section-title { color: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center; }
+  .contact-intro { font-size: 16px; color: rgba(250,248,243,0.65); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-row { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border: 0.5px solid rgba(250,248,243,0.12); text-decoration: none; color: var(--cream); transition: border-color 0.2s, background 0.2s; }
+  .contact-row:hover { border-color: var(--gold); background: rgba(201,168,76,0.07); }
+  .contact-row-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); min-width: 70px; }
+  .contact-row-value { font-size: 14.5px; color: rgba(250,248,243,0.85); }
+  .contact-right { background: rgba(250,248,243,0.04); border: 0.5px solid rgba(250,248,243,0.12); padding: 3rem; }
+  .contact-right h3 { font-family: var(--serif); font-size: 24px; font-weight: 300; color: var(--cream); margin-bottom: 1rem; }
+  .contact-right p { color: rgba(250,248,243,0.6); font-size: 14px; margin-bottom: 2rem; line-height: 1.8; }
+  .avail-badge { display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(250,248,243,0.75); padding: 10px 0; border-bottom: 0.5px solid rgba(250,248,243,0.08); }
+  .avail-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+  /* FOOTER */
+  footer { background: var(--ink); border-top: 0.5px solid rgba(250,248,243,0.1); padding: 2rem 8vw; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .footer-name { font-family: var(--serif); font-size: 16px; color: rgba(250,248,243,0.4); font-style: italic; }
+  .footer-note { font-size: 12px; color: rgba(250,248,243,0.25); letter-spacing: 0.08em; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { min-height: 380px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .creds-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 70px 6vw; }
+    .hero-left { padding: 6vw; }
+    .nav-links { display: none; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-tag { animation: fadeUp 0.6s ease both; animation-delay: 0.1s; }
+  .hero-name { animation: fadeUp 0.6s ease both; animation-delay: 0.2s; }
+  .hero-desc { animation: fadeUp 0.6s ease both; animation-delay: 0.3s; }
+  .hero-actions { animation: fadeUp 0.6s ease both; animation-delay: 0.4s; }
+  .hero-quote-card { animation: fadeUp 0.7s ease both; animation-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-name">Joji Jose</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#credentials">Credentials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-left">
+    <div class="hero-tag">Content Writer — Dubai, UAE</div>
+    <h1 class="hero-name">
+      Writing that<br>thinks, <em>argues</em><br>&amp; resonates.
+    </h1>
+    <p class="hero-desc">
+      3.5+ years of professional writing across editorial content, instructional design, restaurant branding, and long-form analysis. I write with clarity, voice, and a strong sense of audience — whether the piece is a brochure, a newsletter, or a 1,200-word industry article.
+    </p>
+    <div class="hero-actions">
+      <a href="#work" class="hero-cta">See My Writing →</a>
+      <a href="#contact" class="hero-cta-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-quote-card">
+      <p class="hero-quote">"Luxury here is not announced. It is felt. Warm pools of light fall across textured stone and soft fabrics…"</p>
+      <div style="display:flex;align-items:center;gap:8px;padding-top:1rem;border-top:0.5px solid var(--border);margin-bottom:0.5rem;">
+        <span style="font-size:12px;color:var(--ink-muted);">From</span>
+        <span style="font-size:13px;color:var(--ink-soft);font-style:italic;">Feu &amp; Finesse — Sofitel restaurant brochure</span>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <span class="stat-number">3.5+</span>
+          <span class="stat-label">Years writing</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">20+</span>
+          <span class="stat-label">Books authored</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">150+</span>
+          <span class="stat-label">Content pieces</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">M.A.</span>
+          <span class="stat-label">English, UoH</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <h2 class="section-title">A writer with range —<br>from <em>brochures</em> to boardrooms.</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm Joji — an English graduate and writer based in Dubai, UAE. My background is in content writing and editorial work, built across edtech, instructional design, and more recently, long-form analysis and brand writing for hospitality and business audiences.
+      </p>
+      <p>
+        At Infinity Learn, I spent three years writing everything from children's stories and lesson scripts to assessment frameworks and multimedia storyboards for a K–12 audience. I authored and reviewed over 20 books, and mentored a team of writers. The work sharpened my ability to adapt tone, manage complex briefs, and write with genuine clarity.
+      </p>
+      <p>
+        More recently, I've written a restaurant concept and brochure for a Sofitel outlet in Dubai, a long-form article on UAE construction sustainability for a business publication, a strategic newsletter for a legal industry audience, and a geopolitical analysis piece on the UAE–China tech relationship. These samples reflect what I genuinely enjoy: writing that has a point of view, is well-researched, and is crafted for a specific reader.
+      </p>
+      <p>
+        I hold a Master of Arts in English from the University of Hyderabad (CGPA 8.06), an IELTS Band Score of 7.5, and a Cambridge Business English Certificate (Vantage).
+      </p>
+    </div>
+    <div class="skills-panel">
+      <h3>What I do well</h3>
+      <div class="skill-group">
+        <div class="skill-group-title">Writing</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Long-form articles</span>
+          <span class="skill-tag">Editorial content</span>
+          <span class="skill-tag">Brand &amp; concept writing</span>
+          <span class="skill-tag">Newsletters</span>
+          <span class="skill-tag">Scriptwriting</span>
+          <span class="skill-tag">Brochure copy</span>
+          <span class="skill-tag">Children's content</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Editorial</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Proofreading</span>
+          <span class="skill-tag">Developmental editing</span>
+          <span class="skill-tag">Manuscript review</span>
+          <span class="skill-tag">Storyboarding</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Articulate 360</span>
+          <span class="skill-tag">Adobe InDesign</span>
+          <span class="skill-tag">Adobe Premiere Pro</span>
+          <span class="skill-tag">MS Office</span>
+          <span class="skill-tag">Generative AI</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Language proficiency</div>
+        <div class="skill-tags">
+          <span class="skill-tag">English — native proficiency</span>
+          <span class="skill-tag">IELTS 7.5</span>
+          <span class="skill-tag">Cambridge BEC Vantage</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2 class="section-title">Four years of writing<br>across <em>different worlds.</em></h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="timeline-period">Jun 2025 – Present</span>
+        <span class="timeline-org">Freelance</span>
+        <span class="timeline-loc">Remote / Dubai</span>
+      </div>
+      <div class="timeline-content">
+        <div class="timeline-role">Content Writer</div>
+        <p class="timeline-desc">Writing long-form articles, concept briefs, newsletters, and brand copy for clients across industries including hospitality, business, and law.</p>
+        <ul class="timeline-bullets">
+          <li>Wrote restaurant concept, name rationale, and full brochure for a Sofitel outlet in Dubai</li>
+          <li>Produced a long-form business article on UAE construction sustainability for a digital publication</li>
+          <li>Wrote a strategic newsletter for a China-focused legal industry audience</li>
+          <li>Created a geopolitical analysis piece on UAE–China tech strategy with LinkedIn and social media versions</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="timeline-period">Aug 2025 – Apr 2026</span>
+        <span class="timeline-org">Eco Wide Line &amp; Shipping</span>
+        <span class="timeline-loc">Dubai, UAE</span>
+      </div>
+      <div class="timeline-content">
+        <div class="timeline-role">Operations &amp; Client Coordination</div>
+        <p class="timeline-desc">A non-writing role in logistics and client management, taken during a career transition period. Developed professional business communication and stakeholder writing skills in a Dubai operational environment.</p>
+        <ul class="timeline-bullets">
+          <li>Handled all client-facing written communication — updates, scheduling, and documentation</li>
+          <li>Coordinated across internal and external stakeholders with accuracy and clarity</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="timeline-period">Jun 2022 – Jun 2025</span>
+        <span class="timeline-org">Infinity Learn</span>
+        <span class="timeline-loc">Hyderabad, India</span>
+      </div>
+      <div class="timeline-content">
+        <div class="timeline-role">English Content Specialist</div>
+        <p class="timeline-desc">Core writing and editorial role at one of India's leading edtech platforms, producing curriculum, scripts, assessments, and books for K–12 learners.</p>
+        <ul class="timeline-bullets">
+          <li>Authored and reviewed 20+ books across subjects and grade levels to full production-ready standard</li>
+          <li>Wrote lesson scripts and children's stories using narrative and storytelling techniques</li>
+          <li>Designed and launched the Reading Comprehension Assessment (RCA) programme for grades 1–12</li>
+          <li>Produced storyboards and scripts for animated presentations and digital board videos</li>
+          <li>Mentored a team of writers and interns on tone, quality, and editorial clarity</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="timeline-period">Sep 2021 – Jun 2022</span>
+        <span class="timeline-org">Turito India Pvt. Ltd.</span>
+        <span class="timeline-loc">Hyderabad, India</span>
+      </div>
+      <div class="timeline-content">
+        <div class="timeline-role">Content Developer</div>
+        <p class="timeline-desc">Developed comprehensive learning content aligned to international curricula across US, Australian, and Singapore boards for K–10 students.</p>
+        <ul class="timeline-bullets">
+          <li>Created 150+ lesson plans, question banks, and study resources</li>
+          <li>Integrated grammar, vocabulary, and comprehension into cohesive, syllabus-aligned modules</li>
+          <li>Collaborated with illustrators and designers on visual learning materials</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WORK SAMPLES -->
+<section id="work">
+  <div class="section-label">Writing Samples</div>
+  <h2 class="section-title">Four pieces that show<br>how I <em>actually</em> write.</h2>
+  <p class="work-intro">These are real pieces I have written — each for a different audience, purpose, and register. They demonstrate range, not just output.</p>
+
+  <div class="work-grid">
+
+    <div class="work-card">
+      <span class="work-card-num">01</span>
+      <div class="work-card-category">Hospitality &amp; Brand Writing</div>
+      <div class="work-card-title">Restaurant Concept: Feu &amp; Finesse — Sofitel, Dubai</div>
+      <p class="work-card-desc">Developed a full restaurant concept for a Sofitel outlet in Dubai, including six name proposals with reasoning, a selected concept identity, and a complete brochure in editorial-quality prose.</p>
+      <div class="work-card-excerpt">"Some evenings are scheduled down to the minute. Others start with a drink and quietly turn into something more. Feu &amp; Finesse is made for the latter."</div>
+      <div class="work-card-tags">
+        <span class="work-card-tag">Brand writing</span>
+        <span class="work-card-tag">Concept development</span>
+        <span class="work-card-tag">Hospitality</span>
+        <span class="work-card-tag">Editorial prose</span>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <span class="work-card-num">02</span>
+      <div class="work-card-category">Business Article — UAE Construction</div>
+      <div class="work-card-title">Sustainability Over Altitude: The New Currency of UAE Construction</div>
+      <p class="work-card-desc">A researched, bylined article for a business publication examining the shift from height-driven to sustainability-driven construction in the UAE. Covers Federal Decree Law No. 11 of 2024, ESG mandates, and real industry examples.</p>
+      <div class="work-card-excerpt">"The UAE's skyline was once defined by height records. That era is over. As the Net Zero 2050 deadline tightens, sustainability has evolved from a corporate slide deck into the sector's only viable survival strategy."</div>
+      <div class="work-card-tags">
+        <span class="work-card-tag">Long-form article</span>
+        <span class="work-card-tag">Business writing</span>
+        <span class="work-card-tag">UAE context</span>
+        <span class="work-card-tag">Researched</span>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <span class="work-card-num">03</span>
+      <div class="work-card-category">Newsletter — Legal Industry</div>
+      <div class="work-card-title">The China Law Strategist: The Great Reversal</div>
+      <p class="work-card-desc">A strategic industry newsletter for an international law firm audience, connecting China's regulatory updates to a $146 billion outbound investment opportunity. Written with commercial clarity and a confident editorial voice.</p>
+      <div class="work-card-excerpt">"The firms that will dominate the next two decades are those that understand a simple but profound truth: the 'China Practice' is now a 'Global Practice with a China Core.'"</div>
+      <div class="work-card-tags">
+        <span class="work-card-tag">Newsletter writing</span>
+        <span class="work-card-tag">B2B editorial</span>
+        <span class="work-card-tag">Strategic analysis</span>
+        <span class="work-card-tag">Professional audience</span>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <span class="work-card-num">04</span>
+      <div class="work-card-category">Geopolitical Analysis &amp; Social Copy</div>
+      <div class="work-card-title">The Desert and the Datasphere: UAE–China Tech Pact</div>
+      <p class="work-card-desc">A long-form analytical article reframing the UAE–China tech relationship as a strategic exchange of sovereignty for speed. Includes tailored social media versions for LinkedIn, X, and Instagram — demonstrating the ability to adapt one idea across multiple formats and registers.</p>
+      <div class="work-card-excerpt">"What's happening between the UAE and China is a hard-nosed, brilliantly calculated exchange of the one commodity even richer than oil: strategic advantage."</div>
+      <div class="work-card-tags">
+        <span class="work-card-tag">Analysis &amp; opinion</span>
+        <span class="work-card-tag">Multi-format writing</span>
+        <span class="work-card-tag">LinkedIn copy</span>
+        <span class="work-card-tag">UAE &amp; China focus</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Writing samples banner -->
+  <div class="writing-banner">
+    <div class="writing-banner-text">
+      <div class="writing-banner-label">Full portfolio</div>
+      <div class="writing-banner-title">Read the complete writing samples →</div>
+    </div>
+    <a href="https://drive.google.com/drive/folders/1C-nvEszOqS0XO4zo-PRPgo44k9U4sJmH" target="_blank" class="writing-banner-cta">Open Portfolio ↗</a>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section id="credentials">
+  <div class="section-label">Education &amp; Certifications</div>
+  <h2 class="section-title">Grounded in <em>English</em><br>at the highest level.</h2>
+  <div class="creds-grid">
+    <div class="cred-group">
+      <h3>Education</h3>
+      <div class="cred-item">
+        <div class="cred-icon">MA</div>
+        <div class="cred-info">
+          <span class="cred-title">Master of Arts — English</span>
+          <span class="cred-sub">University of Hyderabad &nbsp;·&nbsp; 2019–2021 &nbsp;·&nbsp; CGPA 8.06</span>
+        </div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-icon">BA</div>
+        <div class="cred-info">
+          <span class="cred-title">Bachelor of Arts — English Language &amp; Literature</span>
+          <span class="cred-sub">University of Kerala &nbsp;·&nbsp; 2016–2019 &nbsp;·&nbsp; CGPA 7.5</span>
+        </div>
+      </div>
+    </div>
+    <div class="cred-group">
+      <h3>Certifications &amp; Language</h3>
+      <div class="cred-item">
+        <div class="cred-icon">BEC</div>
+        <div class="cred-info">
+          <span class="cred-title">Business English Certificate — Vantage</span>
+          <span class="cred-sub">University of Cambridge</span>
+          <div><span class="cert-badge">✓ Certified</span></div>
+        </div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-icon">7.5</div>
+        <div class="cred-info">
+          <span class="cred-title">IELTS — Overall Band Score 7.5</span>
+          <span class="cred-sub">International English Language Testing System &nbsp;·&nbsp; Nov 2024</span>
+          <div><span class="cert-badge">✓ Band 7.5</span></div>
+        </div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-icon">AI</div>
+        <div class="cred-info">
+          <span class="cred-title">Generative AI Mastermind</span>
+          <span class="cred-sub">Outskill &nbsp;·&nbsp; Applied AI for content professionals</span>
+          <div><span class="cert-badge">✓ Certified</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" style="color:var(--gold);">Contact</div>
+  <h2 class="section-title">Let's find the right<br><em>words</em> together.</h2>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-intro">I'm open to content writer roles, editorial positions, and writing-focused opportunities in Dubai — full-time or freelance. If you're looking for a writer who can handle a range of formats with care and intelligence, I'd love to talk.</p>
+      <div class="contact-details">
+        <a href="mailto:jojijosetvm@gmail.com" class="contact-row">
+          <span class="contact-row-label">Email</span>
+          <span class="contact-row-value">jojijosetvm@gmail.com</span>
+        </a>
+        <a href="tel:+971566972734" class="contact-row">
+          <span class="contact-row-label">Phone</span>
+          <span class="contact-row-value">+971 566 972 734</span>
+        </a>
+        <a href="https://linkedin.com/in/joji-jose-ab18941b9/" target="_blank" class="contact-row">
+          <span class="contact-row-label">LinkedIn</span>
+          <span class="contact-row-value">linkedin.com/in/joji-jose-ab18941b9</span>
+        </a>
+        <div class="contact-row" style="cursor:default;">
+          <span class="contact-row-label">Location</span>
+          <span class="contact-row-value">Dubai, United Arab Emirates</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <h3>What I'm looking for</h3>
+      <p>Based in Dubai with UAE residence. Available for immediate start. Here are the kinds of roles that fit my background well:</p>
+      <div>
+        <div class="avail-badge"><span class="avail-dot"></span> Content Writer — editorial, long-form, brand</div>
+        <div class="avail-badge"><span class="avail-dot"></span> Writer / Editor for publications or agencies</div>
+        <div class="avail-badge"><span class="avail-dot"></span> Script Writer — video, corporate, explainer</div>
+        <div class="avail-badge"><span class="avail-dot"></span> Proofreader / Developmental editor</div>
+        <div class="avail-badge"><span class="avail-dot"></span> Freelance writing projects</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Joji Jose</span>
+  <span class="footer-note">Content Writer &nbsp;·&nbsp; Dubai, UAE &nbsp;·&nbsp; jojijosetvm@gmail.com</span>
+</footer>
+
+</body>
+</html>
